@@ -6,7 +6,7 @@ IMPORTANT: In addition to registering a plugin, you also need to `docker pull` i
 
 == Add One Plugin
 
-NOTE: the examples below use standard tools `curl` and `bash`
+NOTE: the examples below use standard tools `curl` and `bash`, and the non-standard albeit common tool `jq`
 
 [source,bash]
 ----
