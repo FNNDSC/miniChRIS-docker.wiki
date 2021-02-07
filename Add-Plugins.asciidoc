@@ -1,0 +1,79 @@
+= Introduction
+
+We will add plugins from https://chrisstore.co to our locally running ChRIS backend.
+
+IMPORTANT: In addition to registering a plugin, you also need to `docker pull` its `dock_image`.
+
+== Add One Plugin
+
+NOTE: the examples below use standard tools `curl` and `bash`
+
+[source,bash]
+----
+name=pl-brainmgz
+url=$(
+  curl -s -H 'Accept:application/json' \
+    "https://chrisstore.co/api/v1/plugins/search/?name=$url" \
+      | jq -r '.results[].url'
+)
+docker exec chris python plugins/services/manager.py register host --pluginurl "$url"
+----
+
+== From a List of Plugin Names
+
+[source,bash]
+----
+cat > pluginnames.txt << EOF
+pl-brainmgz
+pl-pfdorun
+pl-mgz2imageslices
+pl-fastsurfer_inference
+pl-multipass
+pl-mgz2lut_report
+EOF
+
+filename=pluginnames.txt
+for plname in $(< "$filename"); do
+  pluginurl=$(curl -s "chrisstore.co/api/v1/plugins/search/?name=$plname" \
+    | jq -r '.collection.items[0].href'
+  )
+  docker exec chris python plugins/services/manager.py register host --pluginurl $pluginurl
+done
+----
+
+=== Using HTTPie and Parallel
+
+https://httpie.io/[HTTPie] is an alternative to `curl` with easier syntax.
+
+https://www.gnu.org/software/parallel/[GNU Parallel] makes it easy to fire concurrent jobs for faster operations.
+
+[source,bash]
+----
+cat > pluginnames.txt << EOF
+pl-brainmgz
+pl-pfdorun
+pl-mgz2imageslices
+pl-fastsurfer_inference
+pl-multipass
+pl-mgz2lut_report
+EOF
+
+parallel 'docker exec chris python plugins/services/manager.py register host \
+  --pluginurl $(https -f GET chrisstore.co/api/v1/plugins/search/ name=={} \
+    | jq -r ".collection.items[0].href")' < pluginnames.txt
+----
+
+
+== Add Everything
+
+[source,bash]
+----
+search=$(
+  curl -s -H 'Accept:application/json' \
+    'https://chrisstore.co/api/v1/plugins/' \
+      | jq -r '.results[].url'
+)
+for $pu in $search; do
+  docker exec chris python plugins/services/manager.py register host --pluginurl "$pu"
+fi
+----
