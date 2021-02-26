@@ -1,4 +1,4 @@
-Welcome to the minimake wiki!
+Welcome to the miniChRIS wiki!
 
 # Why?
 
@@ -27,9 +27,9 @@ Also a for-loop to pull over a duplicated array of image names is superfluous wi
 
 #### Use case targets backend development
 
-In _ChRIS Minimake_, the backend is set to run in production mode whereas in `ChRIS_ultron_backEnd` it runs in debugging mode.
+In _miniChRIS_, the backend is set to run in production mode whereas in `ChRIS_ultron_backEnd` it runs in debugging mode.
 
-_ChRIS Minimake_ does not target the audience of _ChRIS_ backend developers. Instead, its target audience is people who want to try _ChRIS_,
+_miniChRIS_ does not target the audience of _ChRIS_ backend developers. Instead, its target audience is people who want to try _ChRIS_,
 test run _ChRIS_ plugins, or develop external services which leverage the _ChRIS_ API.
 
 #### Usage is esoteric
