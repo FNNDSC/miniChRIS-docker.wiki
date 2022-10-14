@@ -1,0 +1,13 @@
+## Telemetry
+
+### Abstract
+
+We can use Grafana to scrape the SQL database used by CUBE to aggregate and visualize usage of ChRIS and answer questions like:
+
+- Which _ChRIS_ plugin is most popular?
+- What is the failure rate of a specific _ChRIS_ plugin?
+- Which compute environment is preferred by users, which one is faster?
+
+### Grafana SQL Connection
+
+![Grafana: chris_db settings](https://user-images.githubusercontent.com/20404439/195741388-04a87e55-0218-45f7-aabf-1a72357f04f7.png)
