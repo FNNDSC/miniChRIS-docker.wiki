@@ -1,3 +1,5 @@
+The [observability](https://github.com/FNNDSC/miniChRIS-docker/tree/observability) branch has additional services for monitoring of the _ChRIS_ backend and ChRIS containers.
+
 ## Links
 
 | App        | URL                   |
