@@ -1,3 +1,11 @@
+## Links
+
+| App        | URL                   |
+|------------|-----------------------|
+| Grafana    | http://localhost:9009 |
+| Prometheus | http://localhost:9090 |
+| cAdvisor   | http://localhost:9008 |
+
 ## Telemetry
 
 ### Abstract
