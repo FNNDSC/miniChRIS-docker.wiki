@@ -24,4 +24,6 @@ We can use Grafana to scrape the SQL database used by CUBE to aggregate and visu
 
 ### Grafana SQL Connection
 
+Refer to [secrets.env](https://github.com/FNNDSC/miniChRIS-docker/blob/master/secrets.env) for connection info.
+
 ![Grafana: chris_db settings](https://user-images.githubusercontent.com/20404439/195741388-04a87e55-0218-45f7-aabf-1a72357f04f7.png)
